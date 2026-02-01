@@ -73,7 +73,7 @@ GestionPharmacie/
 
 ### Logiciels Requis
 - **Java JDK 21** ou supérieur
-- **MySQL/MariaDB** pour la base de données
+- **SQLite** pour la base de données (pilote JDBC inclus)
 - **JavaFX 21** (inclus ou séparé selon l'IDE)
 - **Maven** ou **Gradle** (optionnel)
 
@@ -84,23 +84,16 @@ Pour Eclipse ou VS Code avec JavaFX:
 
 ## Configuration
 
-### 1. Base de Données MySQL
+### 1. Base de Données SQLite
 
-```sql
--- Créer la base de données
-CREATE DATABASE gestion_pharmacie;
-
--- Exécuter le script de schéma
-SOURCE database/schema.sql;
-```
+La base de données SQLite sera créée automatiquement lors du premier lancement de l'application. Le fichier `pharmacie.db` sera généré dans le répertoire racine du projet. Le schéma de base de données est défini dans `database/schema.sql` et inclut des données de test.
 
 ### 2. Configuration JDBC
 
-Éditer `config.properties`:
+Le fichier `config.properties` est déjà configuré pour SQLite :
 ```properties
-db.url=jdbc:mysql://localhost:3306/gestion_pharmacie
-db.username=votre_utilisateur
-db.password=votre_mot_de_passe
+db.url=jdbc:sqlite:pharmacie.db
+db.driver=org.sqlite.JDBC
 ```
 
 ## Compilation et Exécution
@@ -110,7 +103,7 @@ db.password=votre_mot_de_passe
 2. Ajouter JavaFX au module path:
    - Properties → Java Build Path → Modulepath
    - Add Library → JavaFX SDK
-3. Lancer `MainApp.java`
+3. Lancer `MainApp.java` (la base de données SQLite sera créée automatiquement)
 
 ### Avec Ligne de Commande
 
@@ -120,7 +113,7 @@ javac --module-path /path/to/javafx-sdk-21/lib \
       --add-modules javafx.controls,javafx.fxml \
       -d bin src/**/*.java
 
-# Exécuter
+# Exécuter (la base de données sera créée automatiquement)
 java --module-path /path/to/javafx-sdk-21/lib \
      --add-modules javafx.controls,javafx.fxml \
      -cp bin MainApp
