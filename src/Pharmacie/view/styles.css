@@ -1,0 +1,73 @@
+/* Global Styles for Pharmacie Application */
+
+.root {
+    -fx-primary-color: #2196F3;
+    -fx-secondary-color: #4CAF50;
+    -fx-accent-color: #FF9800;
+    -fx-danger-color: #F44336;
+    -fx-background-color: #f5f5f5;
+}
+
+.label {
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.title-label {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1565C0;
+}
+
+.button {
+    -fx-cursor: hand;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5px;
+}
+
+.button:hover {
+    -fx-opacity: 0.9;
+}
+
+.table-view {
+    -fx-selection-bar: #BBDEFB;
+    -fx-selection-bar-non-focused: #E3F2FD;
+}
+
+.table-column {
+    -fx-alignment: CENTER;
+}
+
+.text-field {
+    -fx-background-radius: 5px;
+    -fx-border-radius: 5px;
+    -fx-border-color: #BDBDBD;
+}
+
+.text-field:focused {
+    -fx-border-color: #2196F3;
+}
+
+/* Tab styling */
+.tab {
+    -fx-background-color: #E3F2FD;
+    -fx-font-weight: bold;
+}
+
+.tab:selected {
+    -fx-background-color: #2196F3;
+    -fx-text-fill: white;
+}
+
+/* Alert styling */
+.alert {
+    -fx-header-color: #2196F3;
+}
+
+.error-alert {
+    -fx-header-color: #F44336;
+}
+
+.warning-alert {
+    -fx-header-color: #FF9800;
+}
+
