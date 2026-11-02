@@ -1,49 +1,78 @@
 # Gestion Pharmacie
 
-JavaFX desktop application for managing pharmacy products, loyal customers, medical devices, and purchases through a SQLite-backed workflow.
+> JavaFX desktop application for managing medicines, loyal customers, medical devices, inventory searches, and purchases through a SQLite-backed workflow.
 
 ## Business problem
 
-A pharmacy needs more than a product list: it must maintain stock information, distinguish product types, find items quickly, identify products approaching expiry, and prevent invalid credit purchases. This project models those rules in a layered desktop application.
+A pharmacy needs more than a product list. Staff must distinguish product types, find items quickly, identify products approaching expiry, manage customers, and prevent invalid credit purchases. This project models those rules in a layered desktop application.
 
 ## Features
 
 - CRUD workflows for medicines, customers, and medical devices.
 - SQLite persistence through JDBC.
 - JavaFX screens and FXML views.
-- Repository layer for database access.
-- Service layer for purchase and business rules.
+- Repository layer for data access.
+- Service layer for purchase and domain rules.
 - Stream-based search and filtering.
-- Expiry-related price handling and credit validation.
-- Explicit validation and user-facing error alerts.
+- Expiry-related price handling.
+- Credit validation and explicit error alerts.
 
 ## Architecture
 
-`JavaFX controllers -> services -> repositories -> SQLite`
+```text
+JavaFX views/controllers -> services -> repositories -> SQLite
+          │                    │
+          └-> validation        └-> pharmacy business rules
+```
 
-The code is organized into `model`, `repository`, `service`, `controller`, `view`, and database utility areas. SQL schema and sample data live under `database/`.
+The code separates `model`, `controller`, `service`, `repository`, `view`, database, and utility concerns. SQL schema and sample data are under `database/`.
+
+## Repository structure
+
+```text
+src/
+├── MainApp.java
+└── Pharmacie/
+    ├── model/
+    ├── controller/
+    ├── service/
+    ├── repository/
+    ├── database/
+    ├── view/
+    └── util/
+database/schema.sql
+lib/sqlite-jdbc.jar
+```
 
 ## Run locally
 
-Requirements: JDK 21+, JavaFX 21, and the SQLite JDBC driver included in `lib/`.
+Requirements: JDK 21+, JavaFX 21, Eclipse or another JavaFX-capable IDE, and the SQLite JDBC driver in `lib/`.
 
-Open the project in Eclipse with JavaFX configured on the module path, then run `MainApp.java`. The SQLite database is created from the project configuration.
+Import the project, configure JavaFX on the module path, verify the SQLite driver is available, and run `MainApp.java`. The database is created from the project configuration.
 
 ## Problems solved
 
-- Keeps persistence details out of JavaFX controllers.
-- Encodes pharmacy-specific purchase rules instead of treating every sale as generic CRUD.
-- Makes search and validation explicit and testable.
-- Provides a usable workflow for a small pharmacy context.
+- Keeps database code out of JavaFX controllers.
+- Encodes pharmacy-specific purchase rules rather than generic CRUD only.
+- Makes search and validation explicit and reusable.
+- Provides a practical desktop workflow for a small pharmacy context.
 
 ## Roadmap
 
 - Add automated service and repository tests.
 - Replace checked-in binary dependencies with Maven or Gradle.
-- Add stock movements, supplier management, and purchase history.
-- Add database migrations and safer configuration handling.
-- Improve accessibility, reporting, and backup/restore workflows.
+- Add stock movements, suppliers, purchase history, and reporting.
+- Add database migrations and safer configuration management.
+- Improve accessibility, backup/restore, and audit history.
+
+## Data and safety
+
+This is an educational application. Do not use it with real patient or commercial data without appropriate access control, backups, auditability, privacy safeguards, and domain validation.
 
 ## Status
 
-Educational desktop application and portfolio project. It should be hardened before use with real patient or commercial data.
+Educational desktop application and portfolio project.
+
+## License
+
+No open-source license is currently specified.
